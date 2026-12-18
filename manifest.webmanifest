@@ -1,0 +1,16 @@
+{
+  "name": "Bảng thành tích các trung đội",
+  "short_name": "Thành tích",
+  "description": "Nhập điểm học tập, chấm nội vụ và xem thành tích các trung đội.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2b3516",
+  "theme_color": "#44551f",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

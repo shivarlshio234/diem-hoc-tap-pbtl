@@ -1,0 +1,28 @@
+name = "admin-otp-waf-sync"
+main = "src/worker.js"
+compatibility_date = "2026-06-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://github.com/nd17775-cloud/giam-sat-su-dung-may"
+ALLOWED_ADMIN_PHONES = "+84901234567,+84987654321"
+OTP_TTL_SECONDS = "180"
+
+# Cấu hình eSMS.vn
+ESMS_SMS_TYPE = "2"
+ESMS_BRANDNAME = ""
+ESMS_SANDBOX = "1" # Đổi sang "0" khi gửi SMS thật
+
+# Tùy chọn: Đồng bộ danh sách WAF ở cấp tài khoản Cloudflare
+CF_ACCOUNT_ID = ""
+CF_WAF_LIST_ID = ""
+
+[[kv_namespaces]]
+binding = "AUTH_KV"
+id = "ed88de8367594efa853fbb4acad7cdf9"
+
+# Bí mật (thiết lập bằng lệnh `wrangler secret put <TÊN>`):
+# - SESSION_HMAC_SECRET     (chuỗi ngẫu nhiên từ 32 ký tự trở lên)
+# - SYNC_SECRET             (Bearer token dự phòng tùy chọn cho CI/CLI)
+# - CF_API_TOKEN            (API token có quyền sửa Account:Firewall Access Rules / Lists)
+# - ESMS_API_KEY            (API Key từ tài khoản eSMS.vn)
+# - ESMS_SECRET_KEY         (Secret Key từ tài khoản eSMS.vn)
